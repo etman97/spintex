@@ -1,0 +1,29 @@
+{
+  "menu": {
+    "home": "home",
+    "about": "about us",
+    "products": "products",
+    "contact": "contact us",
+    "lang": "اللغة العربية"
+  },
+  "aboutus": {
+    "about": "about us",
+    "title": "We are a leading manufacturer of high-quality cotton threads...",
+    "mission": "mission",
+    "subject1": "Our mission is to provide superior cotton threads...",
+    "Vision": "Vision",
+    "subject2": "Our vision is to become a leading supplier...",
+    "productionLine": "Production Line",
+    "productionLineDesc1": "Our production line is characterized by full integration and precision, where raw cotton is transformed into high-quality threads using over",
+    "spindles": "26,112 spindles",
+    "productionLineDesc2": "The line features multiple stages, starting from raw cotton processing to the production of threads in",
+    "variousCounts": "various counts",
+    "productionQuality": "Production Quality",
+    "qualityDesc1": "Our production line is operated by a dedicated team of 300 workers, distributed across",
+    "shifts": "4 shifts",
+    "qualityDesc2": "Our quality control team ensures product reliability, with monitoring during each shift and a",
+    "finalReview": "final review team",
+    "certificationTitle": "OSS Middle East ISO 9001",
+    "certificationDesc": "Our factory has received the OSS Middle East ISO 9001 certification for Quality Management Systems..."
+  }
+}
