@@ -1,11 +1,62 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 import Footer from "@/components/footer";
 import "./globals.css";
 import Menu from "@/components/Menu";
+import { COMPANY, SITE_URL } from "@/lib/site";
+
+// Self-hosted at build time: no render-blocking request to Google Fonts.
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "900"],
+  display: "swap",
+  variable: "--font-inter",
+});
 
 export const metadata: Metadata = {
-  title: "Spintex",
-  description: "Spintex Company for Spinning and Weaving",
+  metadataBase: new URL(SITE_URL),
+  title: "Spintex | Cotton Yarn Spinning Mill in Egypt",
+  description:
+    "Spintex Company for Spinning and Weaving produces carded compact and combed cotton yarn in 10th of Ramadan City, Egypt.",
+  applicationName: COMPANY.name,
+  icons: { icon: "/logo.png", apple: "/logo.png" },
+  openGraph: { type: "website", siteName: COMPANY.name, images: ["/og.jpg"] },
+};
+
+// Structured data (schema.org) so search engines and AI assistants can identify the company.
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: COMPANY.name,
+  legalName: COMPANY.legalName,
+  url: `${SITE_URL}/home/en`,
+  logo: `${SITE_URL}/logo.png`,
+  image: `${SITE_URL}/og.jpg`,
+  description:
+    "Cotton yarn spinning mill in 10th of Ramadan City, Egypt, producing carded compact and combed cotton yarns for weaving mills, fabric companies and apparel makers.",
+  email: COMPANY.email,
+  telephone: COMPANY.phone,
+  numberOfEmployees: { "@type": "QuantitativeValue", minValue: 300 },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: COMPANY.address.street,
+    addressLocality: COMPANY.address.locality,
+    addressRegion: COMPANY.address.region,
+    addressCountry: COMPANY.address.country,
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: COMPANY.phone,
+    email: COMPANY.email,
+    availableLanguage: ["English", "Arabic"],
+  },
+  sameAs: [COMPANY.facebook],
+  makesOffer: ["Carded compact cotton yarn", "Combed cotton yarn"].map((name) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Product", name, category: "Cotton yarn" },
+  })),
 };
 
 export default function RootLayout({
@@ -14,17 +65,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap"
-        />
-      </head>
+    <html lang="en" className={inter.variable}>
       <body className="bg-white font-sans text-brand-black overflow-x-clip">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}
+        />
         <Menu />
         {children}
         <div className="pt-40">

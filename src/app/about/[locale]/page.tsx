@@ -19,7 +19,7 @@ export default function Page() {
       overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            alt="background"
+            alt=""
             src="/about3.png"
             fill
             priority
@@ -30,7 +30,7 @@ export default function Page() {
 
         <div className="relative z-10 container mx-auto px-6">
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.2 }}
             className="relative p-[2px] rounded-3xl overflow-hidden max-w-4xl mx-auto"
@@ -47,7 +47,7 @@ export default function Page() {
             />
             <div className="relative bg-black/50 backdrop-blur-xl rounded-[22px] p-8 md:p-16 text-center text-white">
               <motion.h1
-                initial={{ opacity: 0, y: 40 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1 }}
                 viewport={{ once: true }}
@@ -57,7 +57,7 @@ export default function Page() {
               </motion.h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 40 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.2 }}
                 viewport={{ once: true }}
@@ -133,7 +133,7 @@ export default function Page() {
             src="/about2.png"
             width={700}
             height={400}
-            alt="production"
+            alt={isArabic ? "خط إنتاج الغزل في مصنع سبينتكس" : "Spinning production line at the Spintex factory"}
             className="rounded-3xl shadow-xl"
           />
         </motion.div>
@@ -208,7 +208,7 @@ export default function Page() {
               src="/about3.png"
               width={700}
               height={400}
-              alt="quality"
+              alt={isArabic ? "فحص جودة خيوط القطن" : "Cotton yarn quality inspection"}
               className="rounded-3xl shadow-xl"
             />
           </motion.div>

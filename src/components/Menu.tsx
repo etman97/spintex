@@ -39,7 +39,7 @@ export default function Menu() {
 
           {/* LOGO */}
           <div className="flex items-center gap-3">
-            <Image src="/logo.png" alt="logo" width={42} height={42} />
+            <Image src="/logo.png" alt="Spintex logo" width={42} height={42} />
             <span className="text-white font-semibold tracking-wide text-sm md:text-base">
               SPINTEX
             </span>

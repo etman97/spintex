@@ -18,7 +18,7 @@ export default function Page() {
       <section className="relative w-screen h-screen flex items-center justify-center overflow-hidden">
         <Image
           src="/factory.jpg"
-          alt="background"
+          alt=""
           fill
           priority
           className="object-cover brightness-50"
@@ -27,7 +27,7 @@ export default function Page() {
 {/* ---------------------------------------- */}
       {/* Social Icons */}
       <motion.div
-        initial={{ y: -200, opacity: 0 }}
+        initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1.5, ease: "easeOut" }}
         className="absolute left-12 bottom-20 flex flex-col gap-4 z-50 text-white"
@@ -48,7 +48,7 @@ export default function Page() {
 {/* text */}
         <div className="relative z-10 text-center px-6 md:px-20">
           <motion.h1
-            initial={{ opacity: 0, y: 40 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
             viewport={{ once: true }}
@@ -58,7 +58,7 @@ export default function Page() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 40 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.2 }}
             viewport={{ once: true }}

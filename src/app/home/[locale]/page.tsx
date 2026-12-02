@@ -7,6 +7,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Image from "next/image";
+import HeroVideo from "@/components/HeroVideo";
 import { motion } from "framer-motion";
 import { useParams } from "next/navigation";
 
@@ -22,20 +23,13 @@ export default function Page() {
     >
       <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <video
-            src="/videos/back.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover scale-105"
-          />
+          <HeroVideo src="/videos/back.mp4" poster="/hero-poster.webp" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-slate-50"></div>
         </div>
 
         <div className="relative z-10 container mx-auto px-6">
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.2 }}
             className="relative p-[2px] rounded-3xl overflow-hidden max-w-4xl mx-auto"
@@ -53,7 +47,7 @@ export default function Page() {
 
             <div className="relative bg-black/40 backdrop-blur-xl rounded-[22px] p-8  text-center text-white">
               <motion.h1
-                initial={{ opacity: 0, y: 40 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1 }}
                 viewport={{ once: true }}
@@ -65,7 +59,7 @@ export default function Page() {
               </motion.h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 40 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.2 }}
                 viewport={{ once: true }}

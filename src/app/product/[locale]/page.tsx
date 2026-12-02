@@ -15,7 +15,7 @@ export default function Page() {
       <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Image
-            alt="background"
+            alt=""
             src="/factory.jpg"
             fill
             priority
@@ -26,7 +26,7 @@ export default function Page() {
 
         <div className="relative z-10 container mx-auto px-6">
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.2 }}
             className="relative p-[2px] rounded-3xl overflow-hidden max-w-4xl mx-auto"
@@ -43,7 +43,7 @@ export default function Page() {
             />
             <div className="relative bg-black/50 backdrop-blur-xl rounded-[22px] p-8 md:p-16 text-center text-white">
               <motion.h1
-                initial={{ opacity: 0, y: 40 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1 }}
                 viewport={{ once: true }}
@@ -53,7 +53,7 @@ export default function Page() {
               </motion.h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 40 }}
+                initial={false}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.2 }}
                 viewport={{ once: true }}
@@ -98,8 +98,8 @@ export default function Page() {
         pb-40 px-6 md:px-16 ${isArabic ? "lg:flex-row-reverse" : ""}`}>
           
           <div className="flex flex-row gap-5">
-            <Image src={product.images[0]} width={300} height={400} alt="product" className="rounded-2xl shadow-lg sm:h-[300px] lg:h-[330px] w-[200px] lg:w-[220px] translate-y-10"/>
-            <Image src={product.images[1]} width={300} height={400} alt="product" className="rounded-2xl shadow-lg sm:h-[300px] lg:h-[330px] w-[200px] lg:w-[220px]"/>
+            <Image src={product.images[0]} width={300} height={400} alt={product.title} className="rounded-2xl shadow-lg sm:h-[300px] lg:h-[330px] w-[200px] lg:w-[220px] translate-y-10"/>
+            <Image src={product.images[1]} width={300} height={400} alt={product.title} className="rounded-2xl shadow-lg sm:h-[300px] lg:h-[330px] w-[200px] lg:w-[220px]"/>
           </div>
 
           <motion.div
