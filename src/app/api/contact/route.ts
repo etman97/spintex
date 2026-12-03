@@ -50,7 +50,8 @@ export async function POST(request: Request) {
   }
 
   // Honeypot: real visitors never see this field. Pretend success so bots learn nothing.
-  if (text(form, "website", 200)) {
+  if (text(form, "hp_confirm", 200)) {
+    console.warn("[contact] Spam trap field was filled in: message dropped (ip %s)", ip);
     return NextResponse.json({ success: true });
   }
 
@@ -88,7 +89,8 @@ export async function POST(request: Request) {
   // Unlike Rashidi-Web there is no database here, so the email is the only copy of
   // the message: if sending fails, tell the visitor instead of pretending it worked.
   try {
-    await sendEnquiry({ name, email, phone, message, locale, attachment });
+    const info = await sendEnquiry({ name, email, phone, message, locale, attachment });
+    console.info("[contact] Enquiry sent: %s", info.response);
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("[contact] Failed to send enquiry:", (error as Error).message);

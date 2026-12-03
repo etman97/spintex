@@ -38,7 +38,7 @@ export default function ContactForm({ isArabic }: { isArabic: boolean }) {
       </h2>
 
  <Formik
-  initialValues={{ name: "", email: "", phone: "", message: "", website: "", file: null as File | null }}
+  initialValues={{ name: "", email: "", phone: "", message: "", hp_confirm: "", file: null as File | null }}
   validationSchema={ContactSchema}
   enableReinitialize
   onSubmit={async (values, { resetForm }) => {
@@ -77,8 +77,8 @@ export default function ContactForm({ isArabic }: { isArabic: boolean }) {
       {/* Honeypot: hidden from people, bots fill it in and get silently dropped */}
       <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
         <label>
-          Website
-          <Field name="website" tabIndex={-1} autoComplete="off" />
+          Leave this field empty
+          <Field name="hp_confirm" tabIndex={-1} autoComplete="new-password" />
         </label>
       </div>
 

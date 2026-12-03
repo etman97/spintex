@@ -100,7 +100,7 @@ export async function sendEnquiry(enquiry: Enquiry) {
       )}</p>
     </div>`;
 
-  await getTransporter().sendMail({
+  return getTransporter().sendMail({
     from: mailConfig.from,
     to: mailConfig.to,
     replyTo: { name: enquiry.name, address: enquiry.email },
