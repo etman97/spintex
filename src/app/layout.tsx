@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import Footer from "@/components/footer";
 import "./globals.css";
 import Menu from "@/components/Menu";
 import { COMPANY, SITE_URL } from "@/lib/site";
 
-// Self-hosted at build time: no render-blocking request to Google Fonts.
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "900"],
+// Self-hosted from the repo (Inter variable, latin subset, OFL — see src/fonts/Inter-LICENSE.txt).
+// Loaded locally so builds never depend on reaching Google Fonts.
+const inter = localFont({
+  src: "../fonts/Inter-latin-variable.woff2",
+  weight: "100 900",
+  style: "normal",
   display: "swap",
   variable: "--font-inter",
 });
