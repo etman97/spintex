@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import ContactForm from "@/components/MailInput";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FaInstagram, FaFacebookF , FaLinkedin } from "react-icons/fa";
+import { FaFacebookF, FaYoutube } from "react-icons/fa";
 
 export default function Page() {
   const { locale } = useParams();
@@ -17,10 +17,11 @@ export default function Page() {
       {/* Hero Section */}
       <section className="relative w-screen h-screen flex items-center justify-center overflow-hidden">
         <Image
-          src="/factory.jpg"
+          src="/hero-contact.png"
           alt=""
           fill
           priority
+          sizes="100vw"
           className="object-cover brightness-50"
         />
         <div className="absolute inset-0 bg-black/50"></div>
@@ -32,15 +33,11 @@ export default function Page() {
         transition={{ duration: 1.5, ease: "easeOut" }}
         className="absolute left-12 bottom-20 flex flex-col gap-4 z-50 text-white"
       >
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-          <FaInstagram size={30} className="hover:text-brand-gold transition-colors" />
+        <a href="https://www.facebook.com/profile.php?id=100069840334709" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <FaFacebookF size={30} className="hover:text-brand-gold transition-colors" />
         </a>
-    <a href="https://www.facebook.com/profile.php?id=100069840334709"
-     target="_blank" rel="noopener noreferrer">
-  <FaFacebookF size={30} className="hover:text-brand-gold transition-colors" />
-</a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-          <FaLinkedin size={30} className="hover:text-brand-gold transition-colors" />
+        <a href="https://www.youtube.com/@SpinTexforSpinning" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <FaYoutube size={30} className="hover:text-brand-gold transition-colors" />
         </a>
       </motion.div>
 
@@ -65,7 +62,7 @@ export default function Page() {
             className="text-lg md:text-2xl text-white max-w-3xl mx-auto leading-relaxed"
           >
             {isArabic
-              ? "نحن هنا لاستقبال رسائلكم واستفساراتكم، ويسعدنا دائمًا مساعدتكم."
+              ? "مستعدون لاستقبال رسائلكم واستفساراتكم، يسعدنا دائمًا مساعدتكم"
               : "We are here to receive your messages and inquiries, and we’re always happy to assist you."}
           </motion.p>
         </div>
@@ -84,7 +81,7 @@ export default function Page() {
           className={`flex flex-col gap-4 w-full md:w-1/2 bg-white shadow-xl rounded-2xl p-6 ${isArabic ? "text-right" : "text-left"}`}
         >
           <h2 className="text-3xl font-bold text-brand-gold mb-4">
-            {isArabic ? "موقعنا على الخريطة" : "Our Location"}
+            {isArabic ? "اكتشف موقعنا على الخريطة" : "Explore our location on the map"}
           </h2>
 
           <iframe

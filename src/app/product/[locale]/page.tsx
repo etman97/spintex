@@ -16,9 +16,10 @@ export default function Page() {
         <div className="absolute inset-0 z-0">
           <Image
             alt=""
-            src="/factory.jpg"
+            src="/hero-products.png"
             fill
             priority
+            sizes="100vw"
             className="object-cover scale-110 brightness-50"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-slate-50"></div>
@@ -60,8 +61,8 @@ export default function Page() {
                 className="text-lg md:text-2xl font-light text-white max-w-3xl mx-auto leading-relaxed"
               >
                 {isArabic
-                  ? "نقدم مجموعة واسعة من خيوط القطن عالية الجودة، المصممة لتلبية احتياجات مصانع النسيج وشركات الأقمشة. يتم إنتاج خيوطنا باستخدام تقنيات متقدمة لضمان المتانة والدقة."
-                  : "We offer a wide range of high-quality cotton threads, tailored to meet the needs of weaving mills and fabric companies. Our threads are produced using advanced technologies to guarantee durability and precision."}
+                  ? "نقدم مجموعة واسعة من خيوط القطن عالية الجودة، المصممة لتلبية احتياجات مصانع النسيج وشركات الأقمشة. يتم إنتاج خيوطنا باستخدام تقنيات متقدمة لضمان المتانة والدقة، مع الالتزام بأعلى المعايير الصناعية ودعم أهداف عملائنا."
+                  : "We offer a wide range of high-quality cotton threads, tailored to meet the needs of weaving mills and fabric companies. Our threads are produced using advanced technologies to guarantee durability and precision, adhering to the highest industry standards and supporting our clients’ goals."}
               </motion.p>
             </div>
           </motion.div>
@@ -73,26 +74,26 @@ export default function Page() {
         title: isArabic ? "خيط مسرح" : "Carded Compact Yarn",
         description: isArabic
           ? [
-              "الخيط المسرح خيار مثالي لمصانع النسيج وشركات الملابس التي تبحث عن القوة والتحمل.",
-              "نستطيع إنتاج خيوط مسرحية بمقاسات مختلفة من الخيوط الرفيعة إلى السميكة."
+              "الخيط المسرح هو خيار مثالي لمصانع النسيج وشركات الملابس التي تبحث عن القوة والقدرة على تحمل التكاليف. يتم إنتاجه من خلال عملية تمشيط الألياف التي تسمح بالاحتفاظ ببعض الألياف القصيرة والشوائب.",
+              "نحن قادرون على إنتاج خيوط مسرحية بمقاسات مختلفة، بدءًا من الخيوط الرفيعة (مقاس 40) إلى الخيوط السميكة (مقاسات 8، 10، و12)، مما يجعلها مناسبة للتطبيقات الصناعية المتنوعة."
             ]
           : [
-              "Carded yarn is ideal for weaving mills and apparel companies seeking strength and durability.",
-              "We can produce carded yarns in a variety of counts from fine to thick threads."
+              "Carded yarn is an excellent choice for weaving mills and apparel companies seeking strength and affordability. It is produced through a fiber carding process that retains some short fibers and impurities.",
+              "We are equipped to produce carded yarns in a variety of counts, from fine threads (count 40) to thicker counts (8, 10, and 12), making them ideal for various industrial applications."
             ],
         images: ["/product1.png","/product2.png"]
       },{
-        title: isArabic ? "خيط ممشط" : "Combed Yarn",
+        title: isArabic ? "خيط ممشط" : "Combed Compact Yarn",
         description: isArabic
           ? [
-              "الخيط الممشط يُعتبر من أفضل أنواع خيوط القطن المتاحة ويتميز بالنعومة والقوة.",
-              "يستخدم في تصنيع الأقمشة الفاخرة لضمان جودة عالية."
+              "نقدم الخيط الممشط، الذي يُعتبر من أفضل أنواع خيوط القطن المتاحة. يتم إنتاجه من القطن عالي الجودة بعد عملية تمشيط دقيقة تزيل الشوائب والألياف القصيرة، مما يؤدي إلى خيوط ناعمة وقوية.",
+              "يستخدم الخيط الممشط في تصنيع الأقمشة الفاخرة والملابس الفاخرة، مما يضمن جودة عالية لمصانع النسيج وشركات الملابس التي تسعى لتقديم منتجات استثنائية."
             ]
           : [
-              "Combed yarn is one of the finest cotton threads available, soft yet strong.",
-              "Used for premium fabrics to ensure superior quality."
+              "We offer combed yarn, known as one of the finest cotton thread types available. It is made from high-quality cotton, following a meticulous combing process that eliminates impurities and short fibers, resulting in soft yet strong threads.",
+              "Combed yarn is used to manufacture premium fabrics and luxury garments, ensuring superior quality for weaving mills and apparel companies that aim to deliver exceptional products."
             ],
-        images: ["/product3.png","/product4.png"]
+        images: ["/product4.png","/product3.png"]
       }].map((product, idx) => (
         <section key={idx} className={`flex flex-col lg:flex-row justify-center gap-12
         pb-40 px-6 md:px-16 ${isArabic ? "lg:flex-row-reverse" : ""}`}>

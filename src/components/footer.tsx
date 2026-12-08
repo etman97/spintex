@@ -1,4 +1,4 @@
-import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { FaFacebook, FaYoutube } from "react-icons/fa";
 import {
   faEnvelope,
   faLocationDot,
@@ -43,13 +43,13 @@ export default function Footer() {
           >
             <FaFacebook className={socialIconClass} />
           </Link>
-          {/* TODO: replace with the Spintex Instagram profile URL */}
-          <Link href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <FaInstagram className={socialIconClass} />
-          </Link>
-          {/* TODO: replace with the Spintex LinkedIn page URL */}
-          <Link href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <FaLinkedin className={socialIconClass} />
+          <Link
+            href="https://www.youtube.com/@SpinTexforSpinning"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+          >
+            <FaYoutube className={socialIconClass} />
           </Link>
         </div>
       </footer>

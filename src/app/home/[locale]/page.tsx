@@ -23,7 +23,7 @@ export default function Page() {
     >
       <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <HeroVideo src="/videos/back.mp4" poster="/hero-poster.webp" />
+          <HeroVideo youtubeId="A_Gaboe0Ngo" poster="/hero-home.jpg" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-slate-50"></div>
         </div>
 
@@ -66,8 +66,8 @@ export default function Page() {
                 className="text-lg md:text-2xl font-light text-slate-200 max-w-2xl mx-auto leading-relaxed"
               >
                 {isArabic
-                  ? "في مصنعنا، نستخدم أحدث تقنيات الغزل مع القطن عالي الجودة لإنتاج خيوط بمقاسات متنوعة."
-                  : "At our factory, we use advanced spinning technologies with high-quality cotton to produce threads in various sizes."}
+                  ? "في مصنعنا، نستخدم أحدث تقنيات الغزل مع القطن عالي الجودة لإنتاج خيوط بمقاسات متنوعة، تلبي أعلى المعايير لكل من الإنتاج المحلي والتصدير إلى الأسواق الدولية"
+                  : "At our factory, we use advanced spinning technologies with high-quality cotton to produce threads in various sizes, meeting the highest standards for both local production and export to international markets"}
               </motion.p>
             </div>
           </motion.div>
@@ -101,8 +101,8 @@ export default function Page() {
               className="text-lg md:text-xl text-slate-600 leading-relaxed"
             >
               {isArabic
-                ? "نلتزم بأعلى معايير الجودة والكفاءة لتلبية احتياجات عملائنا المتنوعة. تسلط الأرقام التالية الضوء على قدرتنا الإنتاجية."
-                : "We uphold the highest standards of quality and efficiency to meet our clients’ diverse needs."}
+                ? "في مصنعنا، نلتزم بأعلى معايير الجودة والكفاءة لتلبية احتياجات عملائنا المتنوعة. تسلط الأرقام التالية الضوء على قدرتنا الإنتاجية وأهم مؤشراتنا التشغيلية، مما يمكننا من تقديم خيوط قطنية عالية الجودة تلبي متطلبات عملائنا"
+                : "At our factory, we uphold the highest standards of quality and efficiency to meet our clients’ diverse needs. The following figures showcase our production capacity and essential operational metrics, which enable us to deliver high-quality cotton threads tailored to our clients’ requirements."}
             </motion.p>
           </motion.div>
 
@@ -111,17 +111,17 @@ export default function Page() {
               {
                 icon: faUserTie,
                 val: "+300",
-                label: isArabic ? "موظف" : "Employees",
+                label: isArabic ? "موظف وعامل" : "Employees",
               },
               {
                 icon: faGears,
-                val: "+26K",
-                label: isArabic ? "ماكينة" : "Spindles",
+                val: "+26,112",
+                label: isArabic ? "ماكينة غزل" : "Spindles",
               },
               {
                 icon: faBoxesStacked,
-                val: "+500T",
-                label: isArabic ? "صادرات" : "Exports",
+                val: isArabic ? "+500 طن" : "+500 Ton",
+                label: isArabic ? "صادرات سنوية" : "Annual Exports",
               },
             ].map((stat, i) => (
               <motion.div
@@ -181,8 +181,8 @@ export default function Page() {
             className="max-w-3xl mx-auto text-slate-600 text-lg"
           >
             {isArabic
-              ? "نفخر بشبكة شركائنا التي تشمل مصانع النسيج وشركات الأقمشة."
-              : "We take pride in our network of partners, including weaving mills and fabric companies."}
+              ? "نفخر بشبكة شركائنا التي تشمل مصانع النسيج وشركات الأقمشة، الذين يعتمدون على منتجاتنا عالية الجودة لتلبية احتياجاتهم الإنتاجية. معًا، ندعم ونعزز صناعة النسيج من خلال تقديم خيوط قطنية تلتزم بأعلى معايير الأداء والجودة، مما يعزز تنافسية منتجاتهم."
+              : "We take pride in our network of partners, including weaving mills and fabric companies, who depend on our high-quality products to fulfill their production needs. Together, we support and advance the textile industry by providing cotton threads that uphold the highest standards of performance and quality, strengthening the competitiveness of their products."}
           </motion.p>
         </div>
 
@@ -191,21 +191,27 @@ export default function Page() {
             {
               src: "/lin.png",
               name: "Nile Linen Group",
+              url: "https://www.nilelinengroup.com.eg/",
               ar: "نايل لاين جروب",
             },
             {
               src: "/printex.png",
               name: "Printex",
+              url: "https://printex-group.com/",
               ar: "برنتيكس",
             },
             {
               src: "/qula.png",
-              name: "Qualatex",
+              name: "Oulabitex",
+              url: "https://www.oulabitex.com/",
               ar: "اولابيتكس",
             },
           ].map((partner, idx) => (
-            <motion.div
+            <motion.a
               key={idx}
+              href={partner.url}
+              target="_blank"
+              rel="noopener noreferrer"
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               whileHover={{ scale: 1.05 }}
@@ -231,7 +237,7 @@ export default function Page() {
               >
                 {isArabic ? partner.ar : partner.name}
               </motion.h3>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </section>
